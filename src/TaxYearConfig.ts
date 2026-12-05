@@ -1,12 +1,14 @@
 import type {
+  GrossRange,
   TaxBand,
   TaxBandName,
+  TaperPosition,
   NIThresholds,
   StudentLoanPlan,
   StudentLoanThreshold,
   YearLabel,
 } from './types.js';
-import {TAX_BAND_NAMES} from './types.js';
+import {TAPER_POSITIONS, TAX_BAND_NAMES} from './types.js';
 import {uplift} from './money.js';
 
 /**
@@ -280,4 +282,61 @@ export function allowanceLeft(
   );
   return config.personalAllowance
     - Math.floor(excessIncome / INCOME_PER_POUND_WITHDRAWN);
+}
+
+/**
+ * Where a gross range sits against the personal allowance taper, read on
+ * gross because that's what the taper is defined on. A range that touches
+ * the taper's start or end only at its own edge doesn't reach across it.
+ * Refuses an inverted range rather than place it.
+ */
+export function taperPosition(
+  config: TaxYearConfig,
+  range: GrossRange,
+): TaperPosition {
+  refuseInverted(range);
+  const start = config.personalAllowanceTaperStart;
+  const end = personalAllowanceTaperEnd(config);
+  if (range.max <= start) return TAPER_POSITIONS.below;
+  if (range.min >= end) return TAPER_POSITIONS.above;
+  const startsBefore = range.min < start;
+  const endsAfter = range.max > end;
+  if (startsBefore && endsAfter) return TAPER_POSITIONS.spanning;
+  if (startsBefore) return TAPER_POSITIONS.entering;
+  if (endsAfter) return TAPER_POSITIONS.leaving;
+  return TAPER_POSITIONS.inside;
+}
+
+/**
+ * The income tax bands a gross range falls in, in order. Each gross is
+ * reduced by the allowance the taper leaves it, not the statutory one, so
+ * a range above the taper's start lands in the band it's charged at: the
+ * additional rate starts at the taper's end, not at the statutory
+ * allowance plus the band's lower bound. Taxable income rises with gross
+ * throughout, so the range's two ends bound every band it touches.
+ * Refuses an inverted range rather than return no bands for it.
+ */
+export function taxBandsSpanned(
+  config: TaxYearConfig,
+  range: GrossRange,
+): TaxBand[] {
+  refuseInverted(range);
+  const low = taxableOnGross(config, range.min);
+  const high = taxableOnGross(config, range.max);
+  return config.incomeTaxBands.filter(
+    (b) => high > b.min && low < b.max,
+  );
+}
+
+/** Taxable income on a gross, after the allowance the taper leaves. */
+function taxableOnGross(config: TaxYearConfig, gross: number): number {
+  return gross - calculateTaperedPersonalAllowance(gross, config);
+}
+
+function refuseInverted(range: GrossRange): void {
+  if (range.min > range.max) {
+    throw new RangeError(
+      `Gross range is inverted: min ${range.min} > max ${range.max}`,
+    );
+  }
 }

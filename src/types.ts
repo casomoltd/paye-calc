@@ -51,6 +51,13 @@ export interface TaxBand {
   max: number;
 }
 
+/** A range of gross annual incomes, ends included: a `{min, max}` a
+ *  consumer already holds passes as it is. */
+export interface GrossRange {
+  readonly min: number;
+  readonly max: number;
+}
+
 /**
  * One row of an income tax breakdown. `kind` says what the row is, so a
  * caller tells the opening row from the bands without reading its name:
@@ -374,6 +381,25 @@ export const TAX_BAND_NAMES = {
 
 /** The name of an income tax band. */
 export type TaxBandName = (typeof TAX_BAND_NAMES)[keyof typeof TAX_BAND_NAMES];
+
+/**
+ * Where a gross range sits against the personal allowance taper: wholly
+ * before its start, entering it, reaching from before its start to past
+ * its end, wholly inside it, leaving it, or wholly past the income at
+ * which the allowance is gone.
+ */
+export const TAPER_POSITIONS = {
+  below: 'below',
+  entering: 'entering',
+  spanning: 'spanning',
+  inside: 'inside',
+  leaving: 'leaving',
+  above: 'above',
+} as const;
+
+/** Where a gross range sits against the personal allowance taper. */
+export type TaperPosition =
+  (typeof TAPER_POSITIONS)[keyof typeof TAPER_POSITIONS];
 
 /**
  * Defined-benefit pension input multiplier. The pension

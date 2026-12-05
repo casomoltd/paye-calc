@@ -37,6 +37,8 @@ export {
   taxBandByName,
   higherRateBand,
   higherRateThreshold,
+  taperPosition,
+  taxBandsSpanned,
 } from './TaxYearConfig.js';
 export {basicRateBand} from './flatRate.js';
 export {
@@ -92,6 +94,7 @@ export {
   NATION_KEYS,
   TAX_REGIONS,
   TAX_BAND_NAMES,
+  TAPER_POSITIONS,
   TAX_OPENING_ROW_NAMES,
   TAX_ROW_KINDS,
   PERIOD_LABELS,
@@ -116,6 +119,8 @@ export type {
   PensionChoice,
   TaxBand,
   TaxBandName,
+  TaperPosition,
+  GrossRange,
   TaxBreakdownRow,
   TaxBandRow,
   TaxOpeningRow,
