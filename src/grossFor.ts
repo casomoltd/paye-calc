@@ -8,6 +8,12 @@
  * earner's take-home pay — pension contributions, National Insurance,
  * student loan — which is the right question for a salary and the wrong
  * one for a pension in payment, where income tax is the only deduction.
+ *
+ * No figure here counts the Pension Tax Allowance, which starts in 2027-28
+ * for people who've reached State Pension age by the end of the tax year:
+ * none of these functions takes an age. For someone entitled to it, 2027-28
+ * incomes between the personal allowance and £13,319 are overtaxed, by
+ * about £94 at most (`taxYears/TaxYear2027.ts` cites it).
  */
 import type {TaxRegion, TaxYear} from './types.js';
 import {getTaxYearConfig} from './taxYears/index.js';

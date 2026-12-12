@@ -91,11 +91,12 @@ function typeAssertions(): unknown[] {
     '2024-25': 2,
     '2025-26': 3,
     '2026-27': 4,
+    '2027-28': 5,
   };
 
   const partial: Partial<Record<YearLabel, number>> = {
-    // @ts-expect-error '2027-28' is not a published year
-    '2027-28': 1,
+    // @ts-expect-error '2028-29' is not a published year
+    '2028-29': 1,
   };
 
   return [

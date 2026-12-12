@@ -57,6 +57,7 @@ const ANNUAL_ALLOWANCE = {
 export const TaxYear2025: TaxYearConfigUk = {
   region: 'rUK',
   year: YEAR,
+  isProvisional: false,
   personalAllowance: PERSONAL_ALLOWANCE,
   personalAllowanceTaperStart:
     PERSONAL_ALLOWANCE_TAPER_START,
@@ -91,6 +92,7 @@ export const TaxYear2025Scotland: TaxYearConfigScotland =
   {
     region: 'scotland',
     year: YEAR,
+    isProvisional: false,
     personalAllowance: PERSONAL_ALLOWANCE,
     personalAllowanceTaperStart:
       PERSONAL_ALLOWANCE_TAPER_START,

@@ -21,17 +21,17 @@ import type {YearLabel} from './types.js';
  * The hourly rate, by the year whose 1 April it takes effect on.
  *
  * GOV.UK, "National Minimum Wage and National Living Wage rates",
- * https://www.gov.uk/national-minimum-wage-rates, read 20 Nov 2026:
- * "April 2026 (current rate)" £12.71; "April 2025 to March 2026" £12.21;
- * "April 2024 to March 2025" £11.44. The rate has covered workers aged 21
- * and over since 1 April 2024; earlier years set it for an older age band,
- * so they are not held as the same figure. The £13.21 announced for April
- * 2027 waits for its year label.
+ * https://www.gov.uk/national-minimum-wage-rates, read 12 Dec 2026:
+ * "April 2027" £13.21; "April 2026 (current rate)" £12.71; "April 2025 to
+ * March 2026" £12.21; "April 2024 to March 2025" £11.44. The rate has
+ * covered workers aged 21 and over since 1 April 2024; earlier years set
+ * it for an older age band, so they are not held as the same figure.
  */
 const HOURLY: Partial<Record<YearLabel, number>> = {
   [YEAR_LABELS.Y2024_25]: 11.44,
   [YEAR_LABELS.Y2025_26]: 12.21,
   [YEAR_LABELS.Y2026_27]: 12.71,
+  [YEAR_LABELS.Y2027_28]: 13.21,
 };
 
 /**

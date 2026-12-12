@@ -19,6 +19,10 @@ import {
   TaxYear2026,
   TaxYear2026Scotland,
 } from './TaxYear2026.js';
+import {
+  TaxYear2027,
+  TaxYear2027Scotland,
+} from './TaxYear2027.js';
 
 // Keyed by YearLabel, not TaxYear: a total Record over the plain
 // literal union is what makes adding a year a compile error here
@@ -43,6 +47,10 @@ const taxYearConfigs: Record<
   [TAX_YEARS.Y2026_27]: {
     rUK: TaxYear2026,
     scotland: TaxYear2026Scotland,
+  },
+  [TAX_YEARS.Y2027_28]: {
+    rUK: TaxYear2027,
+    scotland: TaxYear2027Scotland,
   },
 };
 
@@ -83,6 +91,7 @@ export const availableTaxYears: TaxYear[] = [
   TAX_YEARS.Y2024_25,
   TAX_YEARS.Y2025_26,
   TAX_YEARS.Y2026_27,
+  TAX_YEARS.Y2027_28,
 ].map(taxYear);
 
 /** Tax years that are disabled (not yet announced) */

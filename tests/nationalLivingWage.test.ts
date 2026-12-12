@@ -16,6 +16,8 @@ describe('nationalLivingWageHourly', () => {
     expect(nationalLivingWageHourly(YEAR_LABELS.Y2025_26)).toBeCloseTo(12.21, 2);
     // "April 2026 (current rate)", £12.71.
     expect(nationalLivingWageHourly(YEAR_LABELS.Y2026_27)).toBeCloseTo(12.71, 2);
+    // "April 2027", £13.21.
+    expect(nationalLivingWageHourly(YEAR_LABELS.Y2027_28)).toBeCloseTo(13.21, 2);
   });
 
   it('reads a tax year and a pay year alike', () => {

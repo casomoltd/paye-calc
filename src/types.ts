@@ -125,7 +125,7 @@ export interface StudentLoanBreakdown {
 // ── Type aliases ───────────────────────────────────
 
 /**
- * A published year's LABEL — '2026-27' and the three before it.
+ * A published year's LABEL, such as '2026-27': one of {@link YEAR_LABELS}.
  *
  * This is the type that KEYS things: every `Record<YearLabel, …>` and
  * every lookup table in this package and its consumers. It is
@@ -266,6 +266,7 @@ export const YEAR_LABELS = {
   Y2024_25: '2024-25',
   Y2025_26: '2025-26',
   Y2026_27: '2026-27',
+  Y2027_28: '2027-28',
 } as const;
 
 /** The same labels, spelt where a table is keyed by tax year. A spelling,
@@ -284,7 +285,8 @@ export const TAX_YEARS: typeof YEAR_LABELS = {...YEAR_LABELS};
  * one value gets used for both and the error only surfaces when an
  * employer's pay round runs late.
  *
- * Rolls on 6 April. Bump it with the new year's config.
+ * Rolls on 6 April: bump it then, however early the new year's config was
+ * added.
  */
 export const CURRENT_TAX_YEAR: TaxYear = taxYear(TAX_YEARS.Y2026_27);
 

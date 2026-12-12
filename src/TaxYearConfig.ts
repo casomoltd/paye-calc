@@ -59,6 +59,15 @@ interface TaxYearConfigBase {
   /** Tax year identifier, e.g. '2024-25' */
   year: YearLabel;
 
+  /**
+   * Whether these income tax bands differ from the year before's under a
+   * proposal a parliament has still to pass. A consumer showing them says
+   * so. The config that sets it cites the proposal and names what settles
+   * it. Required: a year whose status nobody stated must not read as
+   * settled.
+   */
+  isProvisional: boolean;
+
   /** Personal Allowance - income below this is tax-free */
   personalAllowance: number;
 
@@ -83,7 +92,9 @@ interface TaxYearConfigBase {
    * Scotland: until the Scottish Government's rates table is cited
    * here, its bands are pinned by HMRC's payroll test data alone. That data, run in
    * `tests/regression/hmrc.test.ts`, covers 2025-26 and 2026-27 in every
-   * region; 2023-24 and 2024-25 have no pack and rest on the snapshots:
+   * region; 2023-24 and 2024-25 have no pack and rest on the snapshots;
+   * 2027-28 has none yet and rests on rows worked by hand from the sources
+   * its config cites:
    * https://www.gov.uk/government/collections/software-developers-payroll-test-data
    */
   incomeTaxBands: TaxBand[];

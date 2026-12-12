@@ -6,8 +6,9 @@
 // - Snapshots (rest of UK and Scotland by pension basis, student loans)
 //   are this model's own figures. They catch an unintended change, not a
 //   wrong rule, because a wrong rule produces them too; where a rule
-//   changes, a row is re-derived by hand. The check on income tax itself
-//   is `hmrc.test.ts`.
+//   changes, a row is re-derived by hand. The 2027-28 rows are worked by
+//   hand from the published bands, as HMRC has no pack for that year. The
+//   check on income tax itself is `hmrc.test.ts`.
 // - The higher-rate threshold is checked against the published
 //   threshold, and against the engine's own marginal rate.
 
@@ -59,6 +60,8 @@ describe('regression: higher-rate threshold', () => {
   it.each([
     ['rUK', '2026-27', 50270],
     ['scotland', '2026-27', 43662],
+    ['rUK', '2027-28', 50270],
+    ['scotland', '2027-28', 43662],
   ] as const)('%s %s starts at %i', (region, year, expected) => {
     expect(
       higherRateThreshold(

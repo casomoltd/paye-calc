@@ -100,6 +100,7 @@ describe('a published tax year and its end', () => {
   /** Each label and the calendar year it opens in, typed out. */
   const OPENS = [
     ['2023-24', 2023], ['2024-25', 2024], ['2025-26', 2025], ['2026-27', 2026],
+    ['2027-28', 2027],
   ] as const;
 
   it('pins the opening years for every label', () => {

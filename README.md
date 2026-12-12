@@ -1,6 +1,6 @@
 # @casomoltd/paye-calc
 
-UK PAYE take-home pay calculator. Handles income tax, National Insurance, pensions, and student loans for 2023-24 through 2026-27.
+UK PAYE take-home pay calculator. Handles income tax, National Insurance, pensions, and student loans for 2023-24 through 2027-28.
 
 ## Install
 
@@ -73,12 +73,17 @@ calc.gross;                // gross needed for £35k net
 
 ## Tax years
 
-| Year    | rUK | Scotland |
-| ------- | --- | -------- |
-| 2023-24 | Yes | Yes      |
-| 2024-25 | Yes | Yes      |
-| 2025-26 | Yes | Yes      |
-| 2026-27 | Yes | Yes      |
+| Year    | rUK | Scotland    |
+| ------- | --- | ----------- |
+| 2023-24 | Yes | Yes         |
+| 2024-25 | Yes | Yes         |
+| 2025-26 | Yes | Yes         |
+| 2026-27 | Yes | Yes         |
+| 2027-28 | Yes | Provisional |
+
+A provisional year's income tax bands are a proposal a parliament has still to pass: its config has `isProvisional: true`, and its comment names what settles it.
+
+For 2027-28 the Plan 4 student loan threshold is worked from its regulation until the figure is published, and the Pension Tax Allowance, new that year for people who've reached State Pension age by its end, isn't modelled.
 
 ## Documentation
 

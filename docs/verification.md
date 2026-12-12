@@ -10,7 +10,7 @@ Tax is worked on PAYE free pay, as [`how-it-works.md`](how-it-works.md#tax-is-wo
 
 Take-home itself is checked against runs of HMRC's own [take-home estimator](https://www.tax.service.gov.uk/estimate-paye-take-home-pay), transcribed as printed in `tests/fixtures/hmrc/estimator.ts`, which records when they were run. They settle what the payroll packs leave open: how a K code adjusts pay, and the free pay of an allowance tapered to nil or a pound past it.
 
-The take-home scenarios in `tests/fixtures/scenarios/` are this model's own figures. They catch an unintended change, not a wrong rule, so a rule is only verified once an HMRC row covers it. For manual spot-checks use HMRC's **PAYE tax calculator** or **Basic PAYE Tools** (HMRC's own payroll engine).
+The take-home scenarios in `tests/fixtures/scenarios/` are this model's own figures. They catch an unintended change, not a wrong rule, so a rule is only verified once an HMRC row covers it. The 2027-28 rows aren't the model's output: HMRC has published no pack for that year, so they're worked by hand from the bands and thresholds cited in `src/taxYears/TaxYear2027.ts`. For manual spot-checks use HMRC's **PAYE tax calculator** or **Basic PAYE Tools** (HMRC's own payroll engine).
 
 The rules being verified are stated in [`how-it-works.md`](how-it-works.md); this document is the evidence that the implementation matches them.
 
