@@ -76,7 +76,6 @@ export {
   getTaxYearConfig,
   availableTaxYears,
   taxYearIn,
-  disabledTaxYears,
 } from './taxYears/index.js';
 export {
   SalaryType,
@@ -88,8 +87,6 @@ export {
   DB_PENSION_INPUT_MULTIPLIER,
   TAX_YEARS,
   YEAR_LABELS,
-  CURRENT_TAX_YEAR,
-  PREVIOUS_TAX_YEAR,
   NATIONS,
   NATION_KEYS,
   TAX_REGIONS,

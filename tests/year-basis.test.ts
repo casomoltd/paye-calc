@@ -32,11 +32,9 @@
 
 import {describe, expect, it} from 'vitest';
 import {
-  CURRENT_TAX_YEAR,
   payYear,
   taxYear,
   TAX_YEARS,
-  getTaxYearConfig,
 } from '../src/index.js';
 import type {
   PayYear,
@@ -122,10 +120,5 @@ describe('the pay year / tax year split', () => {
   it('lets a literal stand as a tax year', () => {
     const literal: TaxYear = taxYear(TAX_YEARS.Y2026_27);
     expect(literal).toBe('2026-27');
-  });
-
-  it('resolves a config from CURRENT_TAX_YEAR', () => {
-    expect(getTaxYearConfig(CURRENT_TAX_YEAR, 'rUK').year)
-      .toBe(CURRENT_TAX_YEAR);
   });
 });

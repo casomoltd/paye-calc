@@ -224,14 +224,28 @@ export const SINGLE_PLAN = [
     },
     expect: {
       studentLoan:    268.65,
-      net:         20_755.55,
+      net:         20_817.70,
     },
   },
   {
-    case: '£20,000, Plan 5 loan, 2025-26: under the Plan 5 threshold of £25,000, so '
-      + 'nothing to repay',
+    case: '£30,000, Plan 5 loan, 2025-26: no Plan 5 loan is repaid before 6 April '
+      + '2026, so nothing to repay',
     given: {
       year: '2025-26',
+      region: 'rUK',
+      gross: 30_000,
+      loans: [StudentLoanPlan.Plan5],
+    },
+    expect: {
+      studentLoan:      0.00,
+      net:         25_121.40,
+    },
+  },
+  {
+    case: '£20,000, Plan 5 loan, 2026-27: under the Plan 5 threshold of £25,000, so '
+      + 'nothing to repay',
+    given: {
+      year: '2026-27',
       region: 'rUK',
       gross: 20_000,
       loans: [StudentLoanPlan.Plan5],
@@ -242,10 +256,10 @@ export const SINGLE_PLAN = [
     },
   },
   {
-    case: '£25,000, Plan 5 loan, 2025-26: exactly at the Plan 5 threshold, so nothing '
+    case: '£25,000, Plan 5 loan, 2026-27: exactly at the Plan 5 threshold, so nothing '
       + 'to repay',
     given: {
-      year: '2025-26',
+      year: '2026-27',
       region: 'rUK',
       gross: 25_000,
       loans: [StudentLoanPlan.Plan5],
@@ -256,9 +270,9 @@ export const SINGLE_PLAN = [
     },
   },
   {
-    case: '£30,000, Plan 5 loan, 2025-26: repays 9% of pay over £25,000',
+    case: '£30,000, Plan 5 loan, 2026-27: repays 9% of pay over £25,000',
     given: {
-      year: '2025-26',
+      year: '2026-27',
       region: 'rUK',
       gross: 30_000,
       loans: [StudentLoanPlan.Plan5],
@@ -269,9 +283,9 @@ export const SINGLE_PLAN = [
     },
   },
   {
-    case: '£50,000, Plan 5 loan, 2025-26: repays 9% of pay over £25,000',
+    case: '£50,000, Plan 5 loan, 2026-27: repays 9% of pay over £25,000',
     given: {
-      year: '2025-26',
+      year: '2026-27',
       region: 'rUK',
       gross: 50_000,
       loans: [StudentLoanPlan.Plan5],

@@ -74,6 +74,9 @@ export function getTaxYearConfig(
  * The tax year in force on a date, among the years this library holds
  * rates for. Throws RangeError for a date in a year it holds none for,
  * rather than answering with another year's rates.
+ *
+ * It says which year's tax rules apply, not which pay scale a person is
+ * on: {@link TaxYear} says why the two can differ.
  */
 export function taxYearIn(date: Date): TaxYear {
   const label = taxYearLabel(taxYearEndFor(date));
@@ -85,14 +88,6 @@ export function taxYearIn(date: Date): TaxYear {
   return taxYear(held);
 }
 
-/** List of available tax years for UI selection */
-export const availableTaxYears: TaxYear[] = [
-  TAX_YEARS.Y2023_24,
-  TAX_YEARS.Y2024_25,
-  TAX_YEARS.Y2025_26,
-  TAX_YEARS.Y2026_27,
-  TAX_YEARS.Y2027_28,
-].map(taxYear);
-
-/** Tax years that are disabled (not yet announced) */
-export const disabledTaxYears: TaxYear[] = [];
+/** Every tax year this library holds rates for, oldest first. */
+export const availableTaxYears: TaxYear[] =
+  Object.values(TAX_YEARS).map(taxYear);

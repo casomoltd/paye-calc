@@ -241,8 +241,8 @@ export const NHS_PENSION = [
       pension:       2_640.00,
       taxableGross: 27_360.00,
       incomeTax:     2_956.20,
-      ni:            2_091.60,
-      net:          22_312.20,
+      ni:            2_004.45,
+      net:          22_399.35,
     },
   },
   {

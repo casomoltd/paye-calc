@@ -7,10 +7,18 @@ import {
   StudentLoanPlan,
 } from '../types.js';
 
+// "The employer page" below is HMRC, Rates and thresholds for employers 2024
+// to 2025, read 12 Dec 2026:
+// https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2024-to-2025
+
 const YEAR = TAX_YEARS.Y2024_25;
+
+// The employer page gives the £12,570. The £100,000 is the Income Tax Act
+// 2007 s.35(2)'s: https://www.legislation.gov.uk/ukpga/2007/3/section/35
 const PERSONAL_ALLOWANCE = 12570;
 const PERSONAL_ALLOWANCE_TAPER_START = 100000;
 
+// The thresholds and rates are the employer page's.
 const NATIONAL_INSURANCE = {
   primaryThreshold: 12570,
   upperEarningsLimit: 50270,
@@ -18,11 +26,18 @@ const NATIONAL_INSURANCE = {
   upperRate: 0.02,
 } as const;
 
+// DWP, review of the earnings trigger and qualifying earnings band for
+// 2024/25, 6 Feb 2024:
+// https://www.gov.uk/government/publications/automatic-enrolment-review-of-the-earnings-trigger-and-qualifying-earnings-band-for-202425/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202425-supporting-analysis
 const QUALIFYING_EARNINGS = {
   lowerThreshold: 6240,
   upperThreshold: 50270,
 } as const;
 
+// The thresholds and rates are the employer page's. Plan 5 is null because
+// nothing is repaid on one "on or before 5th April 2026": Education (Student
+// Loans) (Repayment) Regulations 2009 reg 15(2BA),
+// https://www.legislation.gov.uk/uksi/2009/470/regulation/15
 const STUDENT_LOANS = {
   [StudentLoanPlan.Plan1]: {
     annualThreshold: 24990, rate: 0.09,
@@ -39,10 +54,8 @@ const STUDENT_LOANS = {
   },
 } as const;
 
-// Pension annual allowance — gov.uk, HMRC PTM057100.
-// £60k standard, £10k MPAA, £260k adjusted-income limit,
-// £200k threshold-income gate, £10k floor — unchanged
-// across 2023-24 to 2026-27.
+// HMRC, Pension schemes rates, updated 6 Apr 2026:
+// https://www.gov.uk/government/publications/rates-and-allowances-pension-schemes/pension-schemes-rates
 const ANNUAL_ALLOWANCE = {
   standard: 60000,
   moneyPurchase: 10000,
@@ -51,7 +64,7 @@ const ANNUAL_ALLOWANCE = {
   taperFloor: 10000,
 } as const;
 
-/** rUK tax year 2024-25. */
+/** rUK tax year 2024-25. The bands are the employer page's. */
 export const TaxYear2024: TaxYearConfigUk = {
   region: 'rUK',
   year: YEAR,
@@ -85,7 +98,8 @@ export const TaxYear2024: TaxYearConfigUk = {
   annualAllowance: ANNUAL_ALLOWANCE,
 };
 
-/** Scottish tax year 2024-25 (6 bands). */
+/** Scottish tax year 2024-25 (6 bands). The bands are the employer page's,
+ *  net of the Personal Allowance as it prints them. */
 export const TaxYear2024Scotland: TaxYearConfigScotland =
   {
     region: 'scotland',

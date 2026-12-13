@@ -88,14 +88,14 @@ interface TaxYearConfigBase {
    * allowance from it, as from the lower edges, overtaxes everyone
    * above about £116,760.
    *
-   * rUK: https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past
-   * Scotland: until the Scottish Government's rates table is cited
-   * here, its bands are pinned by HMRC's payroll test data alone. That data, run in
-   * `tests/regression/hmrc.test.ts`, covers 2025-26 and 2026-27 in every
-   * region; 2023-24 and 2024-25 have no pack and rest on the snapshots;
-   * 2027-28 has none yet and rests on rows worked by hand from the sources
-   * its config cites:
+   * Each year's config cites its bands' source, for both regions. HMRC's
+   * payroll test data, run in `tests/regression/hmrc.test.ts`, checks
+   * 2025-26 and 2026-27 in every region:
    * https://www.gov.uk/government/collections/software-developers-payroll-test-data
+   * 2023-24 and 2024-25 have no pack, and 2027-28 has none yet. Snapshots
+   * hold 2024-25; 2027-28 is held by rows worked by hand from its sources.
+   * 2023-24 has snapshots in rUK's basic rate alone, so its other bands rest
+   * on the page its config cites.
    */
   incomeTaxBands: TaxBand[];
 

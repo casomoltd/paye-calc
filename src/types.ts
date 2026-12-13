@@ -259,7 +259,8 @@ export const NO_PENSION: PensionChoice = {basis: PensionBasis.None};
 /**
  * The published year labels, with no basis: the keys of a table that
  * holds a pay year's scale, or a figure set from 1 April, as much as a tax
- * year's. {@link YearLabel} is built from these.
+ * year's. {@link YearLabel} is built from these. Declared oldest first, an
+ * order `availableTaxYears` keeps.
  */
 export const YEAR_LABELS = {
   Y2023_24: '2023-24',
@@ -273,33 +274,6 @@ export const YEAR_LABELS = {
  *  not a check: both share one type, and the brand on a signature is the
  *  guard. Its own object, so each name is an export in its own right. */
 export const TAX_YEARS: typeof YEAR_LABELS = {...YEAR_LABELS};
-
-/**
- * The tax year currently in force.
- *
- * The year whose rates, thresholds and statutory minima apply to
- * money paid TODAY. It is a UK-wide fact fixed by the calendar, and
- * it is deliberately NOT the same question as "which pay scale is a
- * person on": someone paid last year's salary this year still pays
- * this year's tax. Those two coincide most of the time, which is why
- * one value gets used for both and the error only surfaces when an
- * employer's pay round runs late.
- *
- * Rolls on 6 April: bump it then, however early the new year's config was
- * added.
- */
-export const CURRENT_TAX_YEAR: TaxYear = taxYear(TAX_YEARS.Y2026_27);
-
-/**
- * The tax year before {@link CURRENT_TAX_YEAR}.
- *
- * A year-on-year comparison needs both ends, and reaching for a pay
- * year as the other end is the conflation this vocabulary exists to
- * stop: "last year's contracted week" and "last year's pay round" are
- * different questions and diverge the moment a nation's award runs
- * late. Rolls with `CURRENT_TAX_YEAR`.
- */
-export const PREVIOUS_TAX_YEAR: TaxYear = taxYear(TAX_YEARS.Y2025_26);
 
 /**
  * The UK nations this library computes for, and the one correct

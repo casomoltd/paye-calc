@@ -83,6 +83,8 @@ calc.gross;                // gross needed for £35k net
 
 A provisional year's income tax bands are a proposal a parliament has still to pass: its config has `isProvisional: true`, and its comment names what settles it.
 
+For 2023-24 the main National Insurance rate is 11.5%, HMRC's blend for a year in which it fell from 12% to 10% on 6 January 2024. On even monthly pay, the year's National Insurance comes within £1 of what the payslips add up to. It's off for a bonus, a pay rise or a part year, where the rate depends on the payday.
+
 For 2027-28 the Plan 4 student loan threshold is worked from its regulation until the figure is published, and the Pension Tax Allowance, new that year for people who've reached State Pension age by its end, isn't modelled.
 
 ## Documentation

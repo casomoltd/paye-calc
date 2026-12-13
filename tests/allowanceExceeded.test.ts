@@ -4,18 +4,18 @@
 
 import {describe, expect, it} from 'vitest';
 import {
-  allowanceExceeded, CURRENT_TAX_YEAR, getTaxYearConfig, taxYearEndOf,
+  allowanceExceeded, getTaxYearConfig, TAX_YEARS, taxYear, taxYearEndOf,
   totalPensionInput,
 } from '../src/index';
 import type {AllowanceCheck, PensionInputPeriod} from '../src/index';
 
-const ALLOWANCE = getTaxYearConfig(CURRENT_TAX_YEAR, 'rUK')
-  .annualAllowance.standard;
+const YEAR = taxYear(TAX_YEARS.Y2026_27);
+const ALLOWANCE = getTaxYearConfig(YEAR, 'rUK').annualAllowance.standard;
 
 /** A year whose one arrangement's pension grows by `growth`, in the tax
  *  year {@link ALLOWANCE} is read for. */
 const growing = (growth: number): PensionInputPeriod => ({
-  taxYearEnd: taxYearEndOf(CURRENT_TAX_YEAR),
+  taxYearEnd: taxYearEndOf(YEAR),
   arrangements: [{
     pensionOpening: 10_000, pensionClosing: 10_000 + growth,
     lumpSumOpening: 0, lumpSumClosing: 0,

@@ -10,10 +10,11 @@ import {
 } from '../src/TaxYearConfig';
 import {availableTaxYears, getTaxYearConfig} from '../src/taxYears';
 import {
-  CURRENT_TAX_YEAR, TAX_BAND_NAMES, TAX_REGIONS, TAX_YEARS, taxYear,
+  TAX_BAND_NAMES, TAX_REGIONS, TAX_YEARS, taxYear,
 } from '../src/types';
 
 const REGIONS = Object.values(TAX_REGIONS);
+const Y2026_27 = taxYear(TAX_YEARS.Y2026_27);
 
 describe('taxBandAt', () => {
   for (const year of availableTaxYears) {
@@ -34,27 +35,25 @@ describe('taxBandAt', () => {
     [TAX_REGIONS.scotland, TAX_BAND_NAMES.advancedRate],
   ] as const)('%s: the band at the allowance taper\'s start is %s',
     (region, name) => {
-      const config = getTaxYearConfig(CURRENT_TAX_YEAR, region);
+      const config = getTaxYearConfig(Y2026_27, region);
       const taxable = config.personalAllowanceTaperStart
         - config.personalAllowance;
       expect(taxBandAt(config, taxable).name).toBe(name);
     });
 
   it('throws on a negative income, which no band holds', () => {
-    const config = getTaxYearConfig(CURRENT_TAX_YEAR, TAX_REGIONS.rUK);
+    const config = getTaxYearConfig(Y2026_27, TAX_REGIONS.rUK);
     expect(() => taxBandAt(config, -1)).toThrow(/no band holds/);
   });
 });
 
 describe('personalAllowanceTaperRate', () => {
-  const Y2026_27 = taxYear(TAX_YEARS.Y2026_27);
-
   // Worked by hand from the 2026-27 band rates: each pound in the taper is
   // taxed at the band rate and withdraws half a pound of allowance, which is
-  // then taxed at the same rate. rUK's 40% higher rate is gov.uk's income tax
-  // rates page; Scotland's 45% advanced rate is pinned by HMRC's payroll test
-  // data (both cited at `incomeTaxBands` in src/TaxYearConfig.ts). rUK:
-  // 40% x 1.5 = 60%. Scotland: 45% x 1.5 = 67.5%.
+  // then taxed at the same rate. rUK's 40% higher rate and Scotland's 45%
+  // advanced rate are from HMRC's rates and thresholds for employers, cited
+  // in src/taxYears/TaxYear2026.ts. rUK: 40% x 1.5 = 60%. Scotland:
+  // 45% x 1.5 = 67.5%.
   it.each([
     [TAX_REGIONS.rUK, 0.6],
     [TAX_REGIONS.scotland, 0.675],
