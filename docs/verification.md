@@ -1,6 +1,6 @@
 # Verification
 
-How `paye-calc` results are checked against HMRC's own data, tools and published examples.
+How `paye-calc` results are checked against HMRC's own data, tools and worked examples.
 
 ## Income tax & National Insurance
 
@@ -42,3 +42,5 @@ This matches the case "Adjusted income of £300,000 takes £20,000 off" in `test
 - PAAC carries unused allowance forward up to 3 years; `paye-calc` models a single year, so compare only with no prior unused allowance.
 - It excludes hybrid (mixed DB/DC) schemes.
 - It is interactive (a manual spot-check), not automatable.
+
+A deliberate failure for the CI proof: [missing](./no-such-file.md).
