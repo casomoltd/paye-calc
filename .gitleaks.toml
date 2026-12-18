@@ -1,0 +1,5 @@
+# The leak scan's config for this repo: tooling's shared rules, and this
+# repo's own allowances. CI adds the rest (tooling's docs/quality-gates.md).
+
+[extend]
+path = "node_modules/@casomoltd/tooling/gitleaks/base.toml"
